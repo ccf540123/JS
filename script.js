@@ -1,3 +1,6 @@
+let humanScore = 0 
+let computerScore = 0
+
 function getComputerChoice(){
     const randomnum =  Math.floor(Math.random()*3)
 
@@ -8,16 +11,41 @@ function getComputerChoice(){
         case 1:
             return "石頭"
         case 2:
-            return "布"
-    
-      
+            return "布"      
     }
-}23123123
-function getHumanChoice() {
-    const choice = prompt("請輸入 剪刀 、 石頭 、 布")
-
-    return choice
 }
+function handleClick(humanChoice) {
+    const computerChoice = getComputerChoice()
+    const result = playRound(humanChoice , computerChoice)
+    if(result ==="humanWin"){
+        humanScore++
+    }else if(result === "computerWin"){
+        computerScore++
+    }
+    resultDiv.textContent = (`你出了${humanChoice} ,電腦出了 ${computerChoice} , 結果 ${result}`)
+    scoreDiv.textContent = `你的分數 :${humanScore} | 電腦分數 :${computerScore}`
+    if(humanScore ===5 || computerScore ===5){
+        winnerDiv.textContent = humanScore===5?"你贏了" :"電腦贏了"
+        allBtn.forEach(x => x.disabled = true)
+    }
+}
+const resultDiv = document.querySelector('#result')
+const scoreDiv = document.querySelector('#score')
+const winnerDiv = document.querySelector('#winnerMessage')
+
+
+const allBtn = document.querySelectorAll('button')
+const sci = document.querySelector('#btnScissors')
+const stone = document.querySelector('#btnStone')
+const paper = document.querySelector('#btnPaper')
+
+sci.addEventListener('click' , () =>handleClick("剪刀") )
+stone.addEventListener('click' , () =>handleClick("石頭") )
+paper.addEventListener('click' , () =>handleClick("布") )
+
+
+    
+
 function playRound(humanChoice ,computerChoice) {
     if(humanChoice === computerChoice){
         return "fair"
@@ -32,35 +60,5 @@ function playRound(humanChoice ,computerChoice) {
         return "computerWin"
     }
 }
-function playGame(round) {
-   let humanScore = 0 
-   let computerScore = 0 
-   for(let i = 0 ; i< round ; i++){
-        const humanChoice = getHumanChoice()
-        const computerChoice = getComputerChoice()
 
-        console.log(`你出了 : ${humanChoice} , 電腦出了 : ${computerChoice}`)
-        
-        const result = playRound(humanChoice , computerChoice)
-        if(result === "humanWin"){
-            humanScore++
-            console.log("你贏了")
-        }else if(result ==="computerWin"){
-            computerScore ++
-            console.log("電腦贏了")
-        }else{
-            console.log("平手！")
-        }
-   }
-   console.log(`最終比分 | 你的分數 : ${humanScore} | 電腦分數 : ${computerScore}`)
-}
 
-const round = 5 
-
-// const computerChoice  = getComputerChoice()
-// console.log(computerChoice)
-// const humanChoice = getHumanChoice()
-// console.log(humanChoice)
-
-// playRound(humanChoice , computerChoice )
-playGame(round)

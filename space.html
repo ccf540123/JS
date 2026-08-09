@@ -7,14 +7,13 @@
     <script src="script.js" defer></script>
 </head>
 <body>
-    <script>
-       function shuffle(arr) {
-            arr.sort(() => Math.random() -0.5)
 
-       }
-       let arr = [ 1 ,2 , 3]
-       shuffle(arr)
-       alert(arr)
-    </script>
+    <button id="btnScissors">剪刀</button>
+    <button id="btnStone">石頭</button>
+    <button id="btnPaper">布</button>
+
+    <div id="result"></div>
+    <div id="score"></div>
+    <div id="winnerMessage"></div>
 </body>
 </html>
